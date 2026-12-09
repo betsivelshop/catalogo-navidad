@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consentidos – Juguetes para Navidad</title>
+<meta name="theme-color" content="#FFEB3B">
+<link rel="stylesheet" href="css/styles.css"></head><body>
+<header class="hero">
+<div class="lights" aria-hidden="true"></div>
+<div class="snow" aria-hidden="true"><i style="--x:6%;--d:9s;--s:10px"></i><i style="--x:18%;--d:12s;--s:7px;--l:-4s"></i><i style="--x:30%;--d:10s;--s:12px;--l:-7s"></i><i style="--x:44%;--d:13s;--s:8px;--l:-2s"></i><i style="--x:57%;--d:9s;--s:11px;--l:-5s"></i><i style="--x:70%;--d:11s;--s:7px;--l:-8s"></i><i style="--x:83%;--d:12s;--s:10px;--l:-3s"></i><i style="--x:93%;--d:10s;--s:8px;--l:-6s"></i></div>
+<img class="logo" src="img/logo.jpg" alt="Consentidos Juegos Didácticos" width="104" height="104" onerror="this.style.display='none'">
+<p class="kicker">Juegos Didácticos · Navidad</p>
+<h1>¡Regalos que hacen<br>felices a los niños! 🎄</h1>
+<p class="sub">Elige tus juguetes y envía tu pedido por WhatsApp</p>
+</header>
+<section class="tools" aria-label="Ayudas para armar tu pedido">
+<button class="tool" id="toolMonto"><span class="ti">🎯</span><b>Tengo un presupuesto</b><small>Armamos tu pedido por monto</small></button>
+<button class="tool" id="toolCant"><span class="ti">🧸</span><b>Pedir por cantidad</b><small>Niñas, niños o unisex</small></button>
+</section>
+<nav class="filters" id="filtros" aria-label="Filtros">
+<div class="row"><button class="chip active" data-g="Todos">Todos</button><button class="chip" data-g="Niña">Niña</button><button class="chip" data-g="Niño">Niño</button><button class="chip" data-g="Unisex">Unisex</button><button class="chip price" id="btnPrecio" aria-expanded="false">💰 Precio</button></div>
+<div class="pricepanel" id="pricePanel" hidden>
+<div class="row bands" id="bands"></div>
+<div class="minmax"><label>Desde S/<input id="pMin" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0"></label><label>Hasta S/<input id="pMax" type="number" inputmode="decimal" min="0" step="0.5" placeholder="Sin límite"></label></div>
+<button class="link" id="pClear">Quitar filtro de precio</button></div>
+</nav>
+<main id="catalogo"><p class="count" id="count" aria-live="polite"></p><div id="grid" class="grid"></div><p id="msg" class="msg">Cargando juguetes…</p></main>
+<footer><p>© Consentidos – Juegos Didácticos</p></footer>
+<div class="cartbar" id="cartbar" hidden><button id="openCart" class="btn btn-wa">🛒 Ver pedido (<span id="cCount">0</span>) · S/ <span id="cTotal">0</span></button></div>
+<div class="sheet" id="sheet" hidden><div class="panel" role="dialog" aria-label="Tu pedido">
+<div class="ph"><h2>Tu pedido</h2><button id="closeCart" class="x" aria-label="Cerrar">✕</button></div>
+<ul id="items" class="items"></ul>
+<p class="total">Total: S/ <span id="sTotal">0</span></p>
+<label>Tu nombre<input id="nombre" autocomplete="name" placeholder="Opcional"></label>
+<label>Entrega / referencia<input id="entrega" placeholder="Distrito, dirección o recojo en tienda"></label>
+<label>Comentario<textarea id="coment" rows="2" placeholder="Opcional"></textarea></label>
+<button id="send" class="btn btn-wa big">Enviar pedido por WhatsApp</button>
+<button id="clear" class="link">Vaciar pedido</button></div></div>
+<div class="sheet" id="assist" hidden><div class="panel" role="dialog" aria-label="Armar pedido">
+<div class="ph"><h2>Armar mi pedido 🎁</h2><button id="closeAssist" class="x" aria-label="Cerrar">✕</button></div>
+<div class="tabs"><button class="tab active" data-t="monto">Por monto</button><button class="tab" data-t="cant">Por cantidad</button></div>
+<div id="tMonto"><label>¿Con cuánto dinero cuentas? (S/)<input id="aMonto" type="number" inputmode="decimal" min="1" max="20000" step="0.5" placeholder="Ej: 100"></label>
+<p class="hint">Para quién:</p><div class="row" id="aGen"><button class="chip active" data-g="Todos">Todos</button><button class="chip" data-g="Niña">Niña</button><button class="chip" data-g="Niño">Niño</button><button class="chip" data-g="Unisex">Unisex</button></div>
+<p class="hint small">Buscamos la combinación que llegue justo a tu monto o, si no es posible, al monto superior más cercano.</p></div>
+<div id="tCant" hidden><p class="hint small">Indica cuántos juguetes necesitas de cada tipo y elegimos cuáles y cuántos de cada uno.</p>
+<div class="counter"><span>👧 Para niñas</span><div><button data-k="Niña" data-d="-1">−</button><b id="cNiña">0</b><button data-k="Niña" data-d="1">+</button></div></div>
+<div class="counter"><span>👦 Para niños</span><div><button data-k="Niño" data-d="-1">−</button><b id="cNiño">0</b><button data-k="Niño" data-d="1">+</button></div></div>
+<div class="counter"><span>🧩 Unisex</span><div><button data-k="Unisex" data-d="-1">−</button><b id="cUnisex">0</b><button data-k="Unisex" data-d="1">+</button></div></div></div>
+<button class="btn btn-red big" id="aGo">🎲 Armar mi selección</button>
+<div id="aRes" class="result" hidden></div></div></div>
+<div class="lb" id="lb" hidden role="dialog" aria-label="Foto ampliada"><button class="x" id="lbClose" aria-label="Cerrar">✕</button><img id="lbImg" alt=""><p id="lbName"></p><button class="btn btn-wa" id="lbAdd">Agregar 1 al pedido</button></div>
+<div class="toast" id="toast" hidden></div>
+<script src="js/config.js"></script><script src="js/sorteo.js"></script><script src="js/app.js"></script></body></html>
